@@ -34,33 +34,33 @@ export function Whiteboard({ engineRef }: WhiteboardProps) {
     setLabel("");
   };
 
-  return (
-    <div>
-      <div className="mb-2 flex gap-2">
-        <input
-          value={label}
-          onChange={(e) => setLabel(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") addBox();
-          }}
-          placeholder="Box label (e.g. API)"
-          className="h-9 flex-1 rounded-md border border-black/[.12] px-3 text-sm outline-none dark:border-white/[.15]"
-        />
-        <button
-          type="button"
-          onClick={addBox}
-          className="h-9 rounded-md bg-foreground px-3 text-sm font-medium text-background"
-        >
-          Add box
-        </button>
-      </div>
-      <div
-        ref={containerRef}
-        className="w-full overflow-hidden rounded-lg border border-black/[.08] dark:border-white/[.08]"
-      />
-      <p className="mt-1 text-xs text-zinc-400">
-        Drag boxes to move them. Drag from a box to another box to connect them.
-      </p>
-    </div>
-  );
+  // return (
+  //   // <div>
+  //   //   <div className="mb-2 flex gap-2">
+  //   //     <input
+  //   //       value={label}
+  //   //       onChange={(e) => setLabel(e.target.value)}
+  //   //       onKeyDown={(e) => {
+  //   //         if (e.key === "Enter") addBox();
+  //   //       }}
+  //   //       placeholder="Box label (e.g. API)"
+  //   //       className="h-9 flex-1 rounded-md border border-black/[.12] px-3 text-sm outline-none dark:border-white/[.15]"
+  //   //     />
+  //   //     <button
+  //   //       type="button"
+  //   //       onClick={addBox}
+  //   //       className="h-9 rounded-md bg-foreground px-3 text-sm font-medium text-background"
+  //   //     >
+  //   //       Add box
+  //   //     </button>
+  //   //   </div>
+  //   //   <div
+  //   //     ref={containerRef}
+  //   //     className="w-full overflow-hidden rounded-lg border border-black/[.08] dark:border-white/[.08]"
+  //   //   />
+  //   //   <p className="mt-1 text-xs text-zinc-400">
+  //   //     Drag boxes to move them. Drag from a box to another box to connect them.
+  //   //   </p>
+  //   // </div>
+  // );
 }
