@@ -1,37 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Technical Interview Platform
 
-## Getting Started
+A voice-based AI interview platform designed to help developers practice technical interviews, system design discussions, and architecture problem-solving through realistic conversational interviews.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **AI Voice Interviews:** Conduct real-time technical interviews with an AI interviewer using Vapi.
+- **Custom Interviews:** Configure interviews based on role, topic, and required skills.
+- **System Design Practice:** Discuss scalability, database design, distributed systems, reliability, performance, and architectural trade-offs.
+- **Interactive Whiteboard:** Sketch and explain system architectures during interviews.
+- **Interview Management:** Create and manage interview sessions.
+- **Interview Analysis:** Review interview conversations and evaluate responses using stored transcripts.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Technology | Purpose |
+|---|---|
+| Next.js (App Router) | Frontend and backend API routes |
+| React | User interface |
+| Clerk | Authentication and user management |
+| Supabase PostgreSQL | Persistent application data |
+| Supabase Storage | Chat transcripts and conversation payloads |
+| Vapi Web SDK | Real-time AI voice interviews |
+| TypeScript | Type safety |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture
 
-## Learn More
+The application uses Next.js for both the frontend and backend API routes.
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** Handles interview configuration, session interfaces, and the interactive whiteboard.
+- **Authentication:** Clerk manages user authentication.
+- **Backend:** Next.js API routes handle application requests and data operations.
+- **Database:** Supabase PostgreSQL stores interview records, chat metadata, and relationships.
+- **Object Storage:** Supabase Storage stores larger chat conversation payloads.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Architecture Diagram
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```mermaid
+flowchart TD
+    A[Next.js Frontend<br/>Interview config · Session UI · Whiteboard]
+    B[Next.js API Routes<br/>App requests · Data operations]
+    C[(Supabase PostgreSQL<br/>Interview records · Chat metadata · Storage path)]
+    D[Supabase Storage<br/>Conversation payloads JSON]
+    E[Vapi Voice SDK<br/>Real-time AI voice interviews]
 
-## Deploy on Vercel
+    A -->|Auth via Clerk| B
+    A <-->|Voice stream / events| E
+    E -->|Transcript & events| A
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-"# ai_interview" 
+    B -->|Write/Read metadata + storage path| C
+    C -->|Chat metadata + object path| B
+    B -->|Store / Retrieve chat JSON| D
+    D -->|Conversation payload| B
