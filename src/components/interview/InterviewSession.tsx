@@ -5,7 +5,7 @@ import { InterviewVoice } from "@/lib/adapters/voice/vapi-client";
 import type { TranscriptMessage } from "@/lib/adapters/voice/vapi-client";
 import type { DiagramEngine } from "@/lib/adapters/diagram/diagram-engine";
 import type { InterviewConfig } from "@/lib/interview/types";
-import { Whiteboard } from "./Whiteboard";
+// import { Whiteboard } from "./Whiteboard";
 import {
   Card,
   CardContent,
@@ -56,7 +56,7 @@ export function InterviewSession({
       onError: (e) => setError(String(e)),
     });
   }, [voice]);
- 
+
   const transcriptText = useMemo(
     () => transcripts.map((t) => `${t.role}: ${t.transcript}`).join("\n"),
     [transcripts]
@@ -216,10 +216,10 @@ const endInterview = useCallback(async () => {
 
         <section className="rounded-xl border border-black/[.08] p-4 dark:border-white/[.08]">
           <h2 className="font-medium">Whiteboard</h2>
-          <Whiteboard engineRef={engineRef} />
+          {/*<Whiteboard engineRef={engineRef} />*/}
         </section>
       </div>
-      {/* 
+      {/*
       {assessment && (
         <section className="mt-6 rounded-xl border border-black/[.08] p-4 dark:border-white/[.08]">
           <h2 className="font-medium">Assessment</h2>
