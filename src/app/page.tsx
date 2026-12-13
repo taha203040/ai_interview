@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -17,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Show } from "@clerk/nextjs";
 import { Highlighter } from "@/components/ui/highlighter";
 // TODO: point this at your real "create interview" route.
 const NEW_INTERVIEW_HREF = "/interview/new";
@@ -236,6 +236,14 @@ export default function HomePage() {
               >
                 How it works
               </Link>
+              <Show when="signed-in">
+                <Link
+                  href="/interviews"
+                  className={`inline-flex min-h-12 items-center rounded-full bg-sky-300 px-7 font-bold text-slate-900 ${STICKER} ${PRESS} ${FOCUS}`}
+                >
+                  My interviews
+                </Link>
+              </Show>
             </div>
           </div>
 

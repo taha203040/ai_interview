@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
+import {
+  ArrowLeft,
+  Check,
+  CircleX,
+  ClipboardList,
+} from "lucide-react";
 import { SupabaseInterviewRepository } from "@/lib/adapters/repository/supabase-interview-repository";
 import { SupabaseStorage } from "@/lib/adapters/storage/supabase-storage";
 import type { InterviewData } from "@/lib/adapters/ai/interview-analyzer";
@@ -47,39 +53,46 @@ export default async function InterviewDetailPage({
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-12">
       <div>
         <Link
           href="/interviews"
-          className="text-sm text-zinc-500 hover:underline"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-slate-700 underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-violet-700 dark:text-slate-300 dark:focus-visible:outline-amber-300"
         >
-          ← Back to interviews
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Back to interviews
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold">{interview.role}</h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <h1 className="mt-4 text-3xl font-extrabold text-slate-900 dark:text-slate-100 md:text-4xl">
+          {interview.role}
+        </h1>
+        <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
           {interview.topic}
           {interview.skills && interview.skills.length > 0 && (
-            <span className="text-zinc-400">
+            <span className="text-slate-400">
               {" "}
               · {interview.skills.join(", ")}
             </span>
           )}
         </p>
-        <p className="mt-1 text-xs text-zinc-400">
+        <p className="mt-2 text-xs text-slate-400">
           {new Date(interview.created_at).toLocaleString()} · {interview.status}
         </p>
       </div>
 
       {assessment && (
-        <Card className="mt-6">
+        <Card className="mt-6 rounded-3xl border-2 border-slate-900 bg-white shadow-[5px_5px_0_#0f172a] dark:border-slate-200 dark:bg-slate-900 dark:shadow-[5px_5px_0_#e2e8f0]">
           <CardHeader>
-            <CardTitle>Assessment</CardTitle>
-            <CardDescription>Technical interview evaluation</CardDescription>
+            <CardTitle className="text-lg font-bold text-slate-900 dark:text-slate-100">
+              Assessment
+            </CardTitle>
+            <CardDescription className="text-slate-700 dark:text-slate-300">
+              Technical interview evaluation
+            </CardDescription>
           </CardHeader>
 
           <CardContent className="space-y-6">
             {/* Score */}
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-6">
               <div className="relative flex size-28 items-center justify-center">
                 <svg
                   className="absolute size-28 -rotate-90"
@@ -92,7 +105,7 @@ export default async function InterviewDetailPage({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="8"
-                    className="text-muted"
+                    className="text-slate-200 dark:text-slate-700"
                   />
 
                   <circle
@@ -104,19 +117,25 @@ export default async function InterviewDetailPage({
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray={`${assessment.score * 26.4} 264`}
-                    className="text-primary"
+                    className="text-violet-700 dark:text-amber-300"
                   />
                 </svg>
 
                 <div className="text-center">
-                  <div className="text-2xl font-bold">{assessment.score}</div>
-                  <div className="text-xs text-muted-foreground">/ 10</div>
+                  <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+                    {assessment.score}
+                  </div>
+                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    / 10
+                  </div>
                 </div>
               </div>
 
               <div>
-                <h3 className="font-semibold">Overall Score</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  Overall Score
+                </h3>
+                <p className="text-sm text-slate-700 dark:text-slate-300">
                   Based on your technical interview performance.
                 </p>
               </div>
@@ -125,9 +144,12 @@ export default async function InterviewDetailPage({
             {/* Strengths / Weaknesses */}
             <div className="grid gap-4 md:grid-cols-2">
               {/* Strengths */}
-              <Card className="border-green-500/20 bg-green-500/5">
+              <Card className="rounded-2xl border-2 border-emerald-700 bg-emerald-100 shadow-[5px_5px_0_#0f172a] dark:border-emerald-600 dark:bg-emerald-950 dark:shadow-[5px_5px_0_#e2e8f0]">
                 <CardHeader>
-                  <CardTitle className="text-base text-green-600 dark:text-green-400">
+                  <CardTitle className="flex items-center gap-2 text-lg font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-emerald-300 text-slate-900">
+                      <Check className="size-4" aria-hidden="true" />
+                    </span>
                     Key Strengths
                   </CardTitle>
                 </CardHeader>
@@ -138,7 +160,7 @@ export default async function InterviewDetailPage({
                       (strength: string, index: number) => (
                         <li
                           key={index}
-                          className="rounded-md bg-green-500/10 p-3 text-sm"
+                          className="rounded-xl border-2 border-emerald-700 bg-white p-3 text-sm text-slate-900 dark:border-emerald-600 dark:bg-slate-900 dark:text-slate-100"
                         >
                           {strength}
                         </li>
@@ -149,9 +171,12 @@ export default async function InterviewDetailPage({
               </Card>
 
               {/* Weaknesses */}
-              <Card className="border-red-500/20 bg-red-500/5">
+              <Card className="rounded-2xl border-2 border-orange-700 bg-orange-100 shadow-[5px_5px_0_#0f172a] dark:border-orange-600 dark:bg-orange-950 dark:shadow-[5px_5px_0_#e2e8f0]">
                 <CardHeader>
-                  <CardTitle className="text-base text-red-600 dark:text-red-400">
+                  <CardTitle className="flex items-center gap-2 text-lg font-bold text-orange-700 dark:text-orange-300">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-orange-300 text-slate-900">
+                      <CircleX className="size-4" aria-hidden="true" />
+                    </span>
                     Key Weaknesses
                   </CardTitle>
                 </CardHeader>
@@ -162,7 +187,7 @@ export default async function InterviewDetailPage({
                       (weakness: string, index: number) => (
                         <li
                           key={index}
-                          className="rounded-md bg-red-500/10 p-3 text-sm"
+                          className="rounded-xl border-2 border-orange-700 bg-white p-3 text-sm text-slate-900 dark:border-orange-600 dark:bg-slate-900 dark:text-slate-100"
                         >
                           {weakness}
                         </li>
@@ -174,31 +199,38 @@ export default async function InterviewDetailPage({
             </div>
 
             {/* Summary */}
-            <Card>
+            <Card className="rounded-3xl border-2 border-slate-900 bg-sky-200 shadow-[5px_5px_0_#0f172a] dark:border-slate-200 dark:bg-slate-900 dark:shadow-[5px_5px_0_#e2e8f0]">
               <CardHeader>
-                <CardTitle className="text-base">Summary</CardTitle>
+                <CardTitle className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  Summary
+                </CardTitle>
               </CardHeader>
 
               <CardContent>
-                <p className="text-sm leading-6 text-muted-foreground">
+                <p className="text-base leading-6 text-slate-700 dark:text-slate-300">
                   {assessment.summary}
                 </p>
               </CardContent>
             </Card>
-
           </CardContent>
         </Card>
       )}
 
       {data && (
-        <section className="rounded-xl border border-black/[.08] p-4 dark:border-white/[.08]">
-          <h2 className="font-medium">Transcript</h2>
-          <p className="mt-2 whitespace-pre-wrap text-sm">{data.transcript}</p>
+        <section className="rounded-3xl border-2 border-slate-900 bg-white p-4 shadow-[5px_5px_0_#0f172a] dark:border-slate-200 dark:bg-slate-900 dark:shadow-[5px_5px_0_#e2e8f0]">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            Transcript
+          </h2>
+          <p className="mt-2 whitespace-pre-wrap text-base text-slate-700 dark:text-slate-300">
+            {data.transcript}
+          </p>
 
           {data.diagram != null && (
             <>
-              <h2 className="mt-4 font-medium">Whiteboard diagram</h2>
-              <pre className="mt-2 overflow-x-auto rounded-lg bg-black/[.04] p-3 text-xs dark:bg-white/[.06]">
+              <h2 className="mt-6 text-lg font-bold text-slate-900 dark:text-slate-100">
+                Whiteboard diagram
+              </h2>
+              <pre className="mt-2 overflow-x-auto rounded-xl border-2 border-slate-900 bg-slate-100 p-3 text-xs text-slate-900 dark:border-slate-200 dark:bg-slate-950 dark:text-slate-100">
                 {JSON.stringify(data.diagram, null, 2)}
               </pre>
             </>
@@ -207,7 +239,8 @@ export default async function InterviewDetailPage({
       )}
 
       {!assessment && !data && (
-        <p className="text-sm text-zinc-400">
+        <p className="inline-flex items-center gap-2 rounded-full bg-sky-200 px-4 py-2 text-sm font-semibold text-slate-900">
+          <ClipboardList className="size-4" aria-hidden="true" />
           No saved content found for this interview.
         </p>
       )}
